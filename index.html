@@ -1,60 +1,687 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="tonal" data-motion>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vishnu | Portfolio</title>
-  <meta name="description" content="Personal portfolio">
-  <link rel="icon" href="assets/icons/favicon.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vishnu Varier: security learner, developer and guitarist</title>
+<meta name="description" content="Personal site of Vishnu Varier: TryHackMe learning paths; a paper on forgery detection on IEEE Xplore; The Setlist, a web app for bands; guitar in AalapTheBand and the Amrita Music Club.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vishnu Varier: security learner, developer and guitarist">
+<meta property="og:description" content="TryHackMe paths, a paper on IEEE Xplore, The Setlist and guitar.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="static/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<!-- <link rel="canonical" href="https://vishnuvarier.github.io/"> once the GitHub Pages address is final -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<!-- theme: the saved choice, else the device setting; set before the first paint so nothing flashes -->
+<script>(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light'})()</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
+  --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+  color-scheme: light;
+}
+/* dark theme: the same palette at night (near-black ground, the blue lifted to keep 7:1 on it) */
+html[data-theme="dark"] {
+  --p-bg: #0e1013; --p-surface: #181b20; --p-ink: #ececec; --p-muted: #a1a6ad;
+  --p-accent: #7b9cff; --p-accent-ink: #0e1013; --p-action: #7b9cff; --p-action-ink: #0e1013;
+  --p-inv-bg: #f4f4f4; --p-inv-surface: #ffffff; --p-inv-ink: #111111; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #111111; --p-inv-accent-ink: #ffffff; --p-inv-action: #111111; --p-inv-action-ink: #ffffff;
+  color-scheme: dark;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/moments/letters-assemble/moment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<!-- page CSS: the app-frame recipe (sections-library.md), the theme switch and small fixes -->
+<style>
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  html .hero .hero__lead, html .mo-la__sub { color: var(--ink); }
+  .hero--centred h1 { max-width: 22ch; }
+
+  /* the theme switch: a round icon button beside the nav's action; the icon shows the theme it switches to */
+  .theme-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  .theme-toggle:hover { border-color: var(--line-strong); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  html[data-theme="dark"] .theme-toggle .i-moon, html:not([data-theme="dark"]) .theme-toggle .i-sun { display: none; }
+  /* dark theme: the frames behind the mock screens take a dark sage, 3:1 lighter than the screens on them */
+  html[data-theme="dark"] .frame:not(.frame--photo) { background: #5a6853; border-color: transparent; }
+  /* a window without its sidebar: the list takes the whole body */
+  .ui-win--bare .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .setlist-win { width: min(560px, 100% - 48px); }
+  .setlist-win .ui-win__cols, .setlist-win .ui-win__row { grid-template-columns: 24px 72px minmax(0, 1fr) 76px 0; }
+  .rows code { font-family: var(--font-mono); font-size: 0.95em; padding: 1px 6px; border-radius: 6px; background: var(--surface); }
+  .btn-row:has(> .link) { align-items: center; gap: var(--s-6); }
+
+  /* ===== scroll-driven visuals (static/js/scrub.js) ===== */
+  .is-off { visibility: hidden; }
+  .scrub-ready [data-scrub="setlist"] .ui-win__row, .scrub-ready [data-scrub="rows"] > li { transition: opacity 240ms ease, translate 240ms ease; }
+  .scrub-ready [data-scrub="setlist"] .ui-win__row.is-off, .scrub-ready [data-scrub="rows"] > li.is-off { visibility: visible; opacity: 0; translate: 0 8px; }
+
+  /* the hero is pinned for one more screen while its three scenes run */
+  /* the hero scrolls normally until its window reaches the middle of the screen; the window then holds
+     there for a screen and a half while its three scenes run */
+  main > section.hero.hero--pin { height: auto; min-height: 0; display: block; padding-bottom: var(--s-8); }
+  main > section.hero.hero--pin > .wrap { height: auto; }
+  .hero--pin .hero-text { height: auto; }
+  .hero--pin .hero__track { --win: 340px; position: relative; height: calc(var(--win) + 150vh); height: calc(var(--win) + 150svh); margin-top: var(--s-6); }
+  .hero--pin .hero__window { position: sticky; top: calc(50vh - var(--win) / 2); top: calc(50svh - var(--win) / 2); height: var(--win); min-height: 0; margin-top: 0;
+    -webkit-mask-image: none; mask-image: none; display: grid; align-items: center; }
+  .hero--pin .hero__window > .rw { margin-block: 0; }
+  @media (max-width: 639px) { .hero--pin .hero__track { --win: 300px; margin-top: var(--s-5); } }
+  .rw { width: min(880px, 100% - 32px); margin: var(--s-6) auto 0; overflow: hidden;
+    --fx-bg: var(--p-bg); --fx-surface: var(--p-surface); --fx-ink: var(--p-ink); --fx-muted: var(--p-muted); --fx-accent: var(--p-accent); }
+  .rw__bar { display: flex; align-items: center; gap: 14px; height: 44px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--u-line); background: var(--u-fill); }
+  .rw__tabs { display: flex; gap: 4px; margin-inline: auto; }
+  .rw__tab { position: relative; display: inline-flex; gap: 6px; align-items: center; height: 30px; padding: 0 12px; border: 0; border-radius: 8px;
+    background: transparent; color: var(--u-muted); font: 500 13px/1 var(--font-mono); cursor: pointer; overflow: hidden; }
+  .rw__tab b { font-weight: 500; opacity: .6; }
+  .rw__tab.is-on { background: var(--u-bg); color: var(--u-ink); box-shadow: inset 0 0 0 1px var(--u-line); }
+  .rw__tab i { position: absolute; left: 10px; right: 10px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--u-accent);
+    transform-origin: left; transform: scaleX(var(--q, 0)); }
+  .rw__tab:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
+  .rw__body { position: relative; height: 236px; font: 13px/1.75 var(--font-mono); color: var(--u-ink); }
+  .rw__scene { position: absolute; inset: 0; padding: 16px 20px; opacity: 0; transition: opacity 260ms ease; }
+  .rw__scene.is-on { opacity: 1; }
+  .tl, .cl { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+  .tl .pr { color: var(--u-muted); }
+  .tl.is-typing .t::after, .cl.is-typing .t::after { content: ""; display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; margin-left: 1px; background: currentColor; }
+  .tl--flag { color: var(--u-accent); font-weight: 500; }
+  .tl--ok, .cl--test, .cl--pass { color: #1f8a4c; }
+  html[data-theme="dark"] .tl--ok, html[data-theme="dark"] .cl--test, html[data-theme="dark"] .cl--pass { color: #4cc38a; }
+  .cl--file { color: var(--u-muted); margin-bottom: 4px; }
+  .cl .ln { display: inline-block; width: 2ch; margin-right: 1.5ch; color: var(--u-muted); opacity: .6; text-align: right; }
+  .cl .k { color: var(--u-accent); } .cl .f { color: #b4531f; } .cl .n { color: #1f8a4c; }
+  html[data-theme="dark"] .cl .f { color: #f0a868; } html[data-theme="dark"] .cl .n { color: #4cc38a; }
+  .cl--test:first-of-type { margin-top: 0; }
+  .cl--pass { font-weight: 500; }
+  .rw__fret { display: grid; grid-template-columns: minmax(0, 1fr) 120px; align-items: center; gap: 12px; }
+  .rw__fret .fb { width: 100%; max-height: 196px; grid-column: 1; grid-row: 1; }
+  .rw__chord { grid-column: 2; grid-row: 1; display: grid; gap: 10px; justify-items: start; }
+  .rw__chord [data-chord] { font: 500 48px/1 var(--font-display); letter-spacing: -0.02em; }
+  .rw__prog { display: flex; gap: 6px; }
+  .rw__prog b { font: 500 12px/1 var(--font-mono); padding: 4px 7px; border-radius: 6px; color: var(--u-muted); box-shadow: inset 0 0 0 1px var(--u-line); }
+  .rw__prog b.is-on { color: var(--u-accent-ink, #fff); background: var(--u-accent); box-shadow: none; }
+  .rw__prog b.is-past { color: var(--u-ink); }
+  .fb__nut { fill: var(--u-ink); }
+  .fb__fret { stroke: var(--u-muted); stroke-opacity: .5; stroke-width: 1.5; }
+  .fb__str { stroke: var(--u-ink); stroke-opacity: .55; }
+  .fb__inlay { fill: var(--u-muted); fill-opacity: .25; }
+  .fb__dot { fill: var(--u-accent); opacity: 0; transform-box: fill-box; transform-origin: center; scale: .4; transition: opacity 160ms ease, scale 160ms ease; }
+  .fb__dot.is-on { opacity: 1; scale: 1; }
+  .fb__open { fill: none; stroke: var(--u-accent); stroke-width: 1.6; opacity: 0; transition: opacity 160ms ease; }
+  .fb__mute { fill: var(--u-muted); font: 500 14px var(--font-mono); opacity: 0; transition: opacity 160ms ease; }
+  .fb__open.is-on, .fb__mute.is-on { opacity: 1; }
+  @media (max-width: 639px) {
+    .rw { width: 100%; margin-top: var(--s-5); }
+    .rw__bar { padding: 0 8px; gap: 8px; } .rw__bar .ui-dots { display: none; }
+    .rw__tab { padding: 0 8px; font-size: 12px; } .rw__tab b { display: none; }
+    .rw__body { height: 210px; font-size: 11px; }
+    .rw__scene { padding: 12px 14px; }
+    .rw .tl .pr { display: none; }
+    .rw__fret { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .rw__chord { grid-row: 1; grid-column: 1; grid-auto-flow: column; align-items: center; gap: 12px; }
+    .rw__chord [data-chord] { font-size: 30px; }
+    .rw__fret .fb { grid-row: 2; max-height: 150px; }
+  }
+
+  /* the Chord Finder: a small copy of the app, in its own navy and coral */
+  .cf-frame { display: grid; place-items: center; padding: clamp(20px, 4vw, 48px); }
+  .cf { width: min(600px, 100%); padding: 18px; border-radius: 16px; font-family: var(--font-text);
+    background: radial-gradient(120% 90% at 50% 0%, #1f2650 0%, #151937 55%, #1c1631 100%); color: #cf6a80; box-shadow: 0 24px 60px rgb(0 0 0 / .35); }
+  .cf__title { text-align: center; font: 700 clamp(20px, 3vw, 30px)/1.2 var(--font-text); color: #c8384f; padding: 12px; border-radius: 12px; background: #232845;
+    box-shadow: 0 0 18px rgb(130 80 210 / .35), inset 0 0 0 1px rgb(140 90 220 / .35); }
+  .cf__pick { display: flex; gap: 6px; align-items: center; width: max-content; margin: 14px auto 10px; padding: 8px 14px; border-radius: 14px;
+    background: #121633; box-shadow: inset 0 0 0 1px rgb(120 80 200 / .5); color: #e07a5f; font-weight: 600; font-size: 14px; }
+  .cf__sel { background: #a3243d; color: #f3a58f; border-radius: 5px; padding: 1px 8px; font-size: 12px; font-weight: 500; transition: box-shadow 300ms ease; }
+  .cf__sel::after { content: " \2304"; }
+  .cf.is-flash .cf__sel { box-shadow: 0 0 0 3px rgb(232 115 90 / .45); }
+  .cf__for { width: max-content; margin: 0 auto 12px; padding: 5px 14px; border-radius: 99px; background: #1b2042; color: #c8384f; font-size: 12px; }
+  .cf__table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; padding: 3px; border-radius: 10px;
+    background: #e8735a; box-shadow: 0 0 16px rgb(232 115 90 / .35); font-size: clamp(8px, 1.6vw, 12.5px); }
+  .cf__table th, .cf__table td { height: 2.4em; padding: 0 2px; border-radius: 2px; background: #141833; text-align: center; color: #cf6a80; white-space: nowrap; overflow: hidden; }
+  .cf__table th[scope="row"] { width: 31%; color: #c8374f; font-weight: 700; }
+  .cf__table [data-cf-row="note"] td { color: #c8374f; font-weight: 700; }
+  .cf.is-flash .cf__table td { animation: cf-in 360ms ease both; animation-delay: calc(var(--i, 0) * 45ms); }
+  @keyframes cf-in { from { opacity: 0; background: #2a2350; } to { opacity: 1; } }
+  @media (max-width: 639px) { .cf { padding: 10px; } .cf__table th[scope="row"] { width: 36%; } .cf__table { font-size: 7.5px; border-spacing: 2px; } }
+
+  /* the paper: a scanned page, a scan line, and boxes on what was forged */
+  .forge-frame { display: grid; place-items: center; padding: clamp(16px, 3vw, 40px); }
+  .forge { width: min(460px, 100%); border-radius: 12px; overflow: hidden; background: #1b1e24; box-shadow: 0 24px 60px rgb(0 0 0 / .3); }
+  .forge__bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font: 500 12px/1 var(--font-mono); color: #c9ccd2; }
+  .forge__dot { width: 8px; height: 8px; border-radius: 50%; background: #6b7280; }
+  .forge.is-scanning .forge__dot { background: #39d98a; box-shadow: 0 0 8px #39d98a; }
+  .forge__n { margin-left: auto; color: #ff8a8a; }
+  .forge__page { position: relative; padding: 26px 26px 22px; background: #f7f4ec; color: #2b2a33; font: 14px/1.65 "Times New Roman", Georgia, serif; }
+  .forge__page p + p { margin-top: 10px; }
+  .forge__h { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; text-align: center; margin-bottom: 14px; }
+  .forge__scan { position: absolute; left: 0; right: 0; top: var(--scan, 0); height: 2px; background: #1a4be0; box-shadow: 0 0 12px 2px rgb(26 75 224 / .45); opacity: 0; pointer-events: none; }
+  .forge.is-scanning .forge__scan { opacity: 1; }
+  .fg { position: relative; border-radius: 3px; transition: background-color 200ms ease, box-shadow 200ms ease; }
+  .fg--ink { color: #34408f; font-style: italic; }
+  .fg--block { display: block; }
+  .fg--sig { display: inline-block; }
+  .fg--sig svg { width: 110px; height: 36px; fill: none; stroke: #2c3a8c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+  .forge__sign { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 10px; border-top: 1px solid #d6d0c2; font-size: 12px; color: #6a665c; }
+  .fg.is-flag { background: rgb(229 72 77 / .12); box-shadow: 0 0 0 1.5px #e5484d; }
+  .fg::after { content: attr(data-n); position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #e5484d; color: #fff;
+    font: 700 9px/14px var(--font-mono); text-align: center; opacity: 0; scale: .5; transition: opacity 200ms ease, scale 200ms ease; pointer-events: none; z-index: 1; }
+  .fg.is-flag::after { opacity: 1; scale: 1; }
+  .forge__legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 0; padding: 12px 14px 14px; list-style: none; counter-reset: fl;
+    font: 500 11.5px/1.3 var(--font-mono); color: #8b9099; }
+  .forge__legend li { counter-increment: fl; display: flex; gap: 8px; align-items: center; opacity: .35; transition: opacity 200ms ease, color 200ms ease; }
+  .forge__legend li::before { content: counter(fl); flex: none; width: 14px; height: 14px; border-radius: 50%; background: #3a3f48; color: #c9ccd2; font: 700 9px/14px var(--font-mono); text-align: center; }
+  .forge__legend li.is-on { opacity: 1; color: #f1d4d4; }
+  .forge__legend li.is-on::before { background: #e5484d; color: #fff; }
+
+  /* the learning terminal: green on black in both themes */
+  .gterm { border-radius: 12px; overflow: hidden; background: #050805; color: #39ff6a; font: 13.5px/1.8 var(--font-mono);
+    box-shadow: 0 0 0 1px rgb(57 255 106 / .18), 0 24px 60px rgb(0 0 0 / .35); }
+  .gterm__bar { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px; background: #0b120b; color: #23b04a; font-size: 12px; border-bottom: 1px solid rgb(57 255 106 / .15); }
+  .gterm__screen { min-height: 280px; padding: 16px 18px; text-shadow: 0 0 6px rgb(57 255 106 / .35); }
+  .gterm .pr { color: #23b04a; }
+  .gterm .tl--dim { color: #23b04a; }
+  @media (max-width: 639px) { .gterm { font-size: 12px; } .gterm__screen { min-height: 230px; padding: 12px 14px; } }
+  @media (prefers-reduced-motion: reduce) { .rw__scene, .fg, .fg::after, .fb__dot { transition: none; } }
+
+  /* ABOUT, casual: sticky notes and a taped polaroid */
+  .about-wall { align-items: center; }
+  .notes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+  .note { --tilt: -2deg; position: relative; display: grid; gap: 4px; align-content: start; min-height: 104px; padding: 16px 18px 18px;
+    color: #2b2a33; border-radius: 2px 2px 14px 2px; rotate: var(--tilt);
+    box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 10px 18px -8px rgb(0 0 0 / .35); transition: rotate 200ms ease, translate 200ms ease; }
+  .note::before { content: ""; position: absolute; top: -9px; left: 50%; width: 46px; height: 16px; translate: -50% 0; rotate: 3deg;
+    background: rgb(255 255 255 / .45); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+  .note:hover { rotate: 0deg; translate: 0 -3px; }
+  .note__k { font: 500 12px/1.3 var(--font-text); letter-spacing: .02em; color: rgb(43 42 51 / .65); }
+  .note__v { font: 600 27px/1.15 "Caveat", var(--font-text); }
+  .note__v code { font: 500 18px/1.4 var(--font-mono); padding: 1px 7px; border-radius: 6px; background: rgb(255 255 255 / .55); }
+  .note--wide { grid-column: 1 / -1; }
+  .note--yellow { background: #fde68a; --tilt: -2.2deg; }
+  .note--pink { background: #fbcfe8; --tilt: 1.8deg; }
+  .note--blue { background: #bfdbfe; --tilt: -.8deg; }
+  .note--green { background: #bbf7d0; --tilt: 2deg; }
+  .note--orange { background: #fed7aa; --tilt: -1.6deg; }
+  html[data-theme="dark"] .note { filter: saturate(.85) brightness(.94); }
+  .scrub-ready [data-scrub="rows"] > li.note { transition: opacity 240ms ease, translate 240ms ease, scale 240ms ease, rotate 200ms ease; }
+  .scrub-ready [data-scrub="rows"] > li.note.is-off { scale: 1.08; translate: 0 -6px; }
+
+  .polaroid { position: relative; margin: 0; justify-self: center; width: min(380px, 100%); padding: 14px 14px 0; background: #fbfaf6; rotate: 2.5deg;
+    box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 24px 50px -18px rgb(0 0 0 / .45); }
+  .polaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 40%; background: #e9e4d8; }
+  .polaroid figcaption { padding: 14px 6px 18px; text-align: center; font: 600 28px/1.1 "Caveat", var(--font-text); color: #2b2a33; }
+  .polaroid__tape { position: absolute; z-index: 1; top: -12px; left: 50%; width: 110px; height: 28px; translate: -50% 0; rotate: -4deg;
+    background: rgb(240 228 190 / .75); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+  html[data-theme="dark"] .polaroid { background: #f1eee6; }
+  /* PC: the photo is sized to the screen's height, so the notes and the photo fit on screen together and hold as one */
+  @media (min-width: 1024px) { .polaroid { width: min(380px, 100%, (100svh - 200px) * 0.76); } }
+  /* stacked (phone, tablet): the photo comes first, then the notes */
+  @media (max-width: 1023px) { .notes { gap: 16px; } .note__v { font-size: 24px; } .polaroid { order: -1; margin-bottom: var(--s-7); } }
+  @media (max-width: 639px) {
+    .notes { gap: 14px 12px; }
+    .note { min-height: 92px; padding: 14px 14px 16px; }
+    .note__v { font-size: 23px; }
+    .note__v code { font-size: 15px; }
+    .polaroid { width: min(300px, 86%); }
+    .polaroid figcaption { font-size: 24px; }
+  }
+
+  /* toast: one short message near the foot of the screen (the writeups link, until its page exists) */
+  .toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 1000; translate: -50% 12px; opacity: 0;
+    padding: 12px 18px; border-radius: 12px; background: var(--ink); color: var(--bg); font: 500 15px/1.3 var(--font-text);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.25); pointer-events: none; transition: opacity 200ms ease, translate 200ms ease; }
+  .toast.is-on { opacity: 1; translate: -50% 0; }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: opacity 200ms ease; translate: -50% 0; } }
+  .nav__actions { display: flex; align-items: center; gap: var(--s-3); }
+
+  
+  /* RESPONSIVE: a section is at least one screen and grows with its content at every width, so a short
+     window (a laptop, the browser with devtools open) never lays one section over the next */
+  @media (min-width: 640px) {
+    main > :is(section, .section), footer.closing {
+      height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+    }
+    main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+    main > :is(section, .section) > .wrap > .fill { flex: 1 0 auto; min-height: 420px; }
+    footer.closing > .wrap { grid-template-rows: auto auto; }
+    .closing__cta { gap: var(--s-7); }
+  }
+  /* phones: the mock screens sit in a frame of one set height under the words, the doc's note under the page */
+  @media (max-width: 639px) {
+    .grid.fill > .frame--fill:not(.frame--photo), .frame--hero:has(> .stage) { flex: 0 0 auto; height: 420px; min-height: 0; aspect-ratio: auto; }
+    .grid.fill > .frame--photo { flex: 0 0 auto; height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+    main > :is(section, .section) > .wrap > .fill { flex: 0 0 auto; min-height: 0; }
+    .ui-doc__note { display: none; }
+    .section-head--split { flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+  }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-      <a href="#" class="logo">Vishnu</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<!-- type: software (a personal site: a developer, security learner and guitarist)
+     deal: hero centred, nav centre, close word, footer columns, rhythm space, buttons tonal, mark arc, ground sage
+     palette white-link-blue with a dark twin (html[data-theme="dark"]), type funnel
+     motion: static/js/scrub.js ties every visual to the scroll; letters-assemble in #music-intro -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Vishnu Varier</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#learning">Learning</a></div>
+      <div class="nav__item"><a class="nav__link" href="#paper">Paper</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#music">Music</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
     </nav>
-  </header>
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--primary" href="#contact">Find me online</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1>Hi, I'm Vishnu.</h1>
-      <p>I build things for the web.</p>
-    </section>
-
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p>Write a short introduction about yourself here.</p>
-    </section>
-
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>Project One</h3>
-          <p>Short description of the project.</p>
-          <a href="#">View →</a>
-        </article>
-        <article class="project-card">
-          <h3>Project Two</h3>
-          <p>Short description of the project.</p>
-          <a href="#">View →</a>
-        </article>
+<main id="top">
+  <section class="hero hero--centred hero--pin" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#paper"><span>1 paper on IEEE Xplore</span><span class="muted">Read the summary</span></a>
+        <h1 id="hero-h">Vishnu Varier, security learner and developer</h1>
+        <p class="hero__lead">I work through TryHackMe paths and have a paper on spotting forged documents. I built The Setlist, a web app for bands, and play guitar in AalapTheBand.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#learning">See what I'm learning</a><a class="btn btn--secondary" href="#contact">Find me online</a></div>
       </div>
-    </section>
+      <div class="hero__track">
+      <div class="hero__window">
+        <div class="ui ui-panel rw" data-scrub="hero">
+          <div class="rw__bar">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="rw__tabs" aria-label="Scenes">
+              <button type="button" class="rw__tab is-on" data-go="0" aria-pressed="true"><b>01</b> security<i aria-hidden="true"></i></button>
+              <button type="button" class="rw__tab" data-go="1" aria-pressed="false"><b>02</b> developer<i aria-hidden="true"></i></button>
+              <button type="button" class="rw__tab" data-go="2" aria-pressed="false"><b>03</b> guitarist<i aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="rw__body" role="img" aria-label="Three scenes: capturing a flag in a TryHackMe room, writing The Setlist's transpose function with its tests passing, and a guitar fretboard playing Dm, G and C">
+            <div class="rw__scene rw__term is-on" data-scene>
+              <div class="tl" data-cmd><span class="pr">~/thm/linux-fundamentals $</span> <span class="t">cat flag.txt</span></div>
+              <div class="tl tl--flag" data-out>THM{l1nux_15_y0ur_fr13nd}</div>
+              <div class="tl" data-cmd><span class="pr">~/thm/linux-fundamentals $</span> <span class="t">submit --task 3</span></div>
+              <div class="tl tl--ok" data-out>✓ Correct answer</div>
+              <div class="tl tl--ok" data-out>✓ Room complete · Linux Fundamentals</div>
+            </div>
+            <div class="rw__scene rw__code" data-scene>
+              <div class="cl cl--file" data-out>shared/musicTheory/transpose.js</div>
+              <div class="cl" data-cmd><span class="ln">1</span><span class="t"><span class="k">export function</span> <span class="f">transpose</span>(chord, steps) {</span></div>
+              <div class="cl" data-cmd><span class="ln">2</span><span class="t">  <span class="k">const</span> i = NOTES.<span class="f">indexOf</span>(<span class="f">root</span>(chord));</span></div>
+              <div class="cl" data-cmd><span class="ln">3</span><span class="t">  <span class="k">return</span> NOTES[(i + steps + <span class="n">12</span>) % <span class="n">12</span>] + <span class="f">quality</span>(chord);</span></div>
+              <div class="cl" data-cmd><span class="ln">4</span><span class="t">}</span></div>
+              <div class="cl cl--test" data-out>✓ transpose("D", 2) → "E"</div>
+              <div class="cl cl--test" data-out>✓ transpose("Bm7", 3) → "Dm7"</div>
+              <div class="cl cl--pass" data-out>tests passed · 2 of 2</div>
+            </div>
+            <div class="rw__scene rw__fret" data-scene>
+              <div class="rw__chord"><span data-chord>Dm</span><span class="rw__prog" data-prog><b>Dm</b><b>G</b><b>C</b></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div></div>
+  </section>
 
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Reach me at <a href="mailto:you@example.com">you@example.com</a></p>
-    </section>
-  </main>
+  <!-- LEARNING: a green-on-black terminal (whoami) beside what the paths have taught so far.
+       WRITEUPS: when the page exists, put its URL in both href="#" links marked data-soon (here and in the footer)
+       and delete their data-soon attribute; the "coming soon" toast then stops and the links work. -->
+  <section class="section" id="learning" data-pin="1000" data-pin-el=".pin-learn, .gterm" aria-labelledby="learning-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="learning-h" class="span-5">Learning paths on TryHackMe</h2>
+        <p class="span-6 start-7">I take each path room by room: read the task, try it on the practice machine, then write down what worked. Pre Security is done and Cyber Security 101 is under way.</p>
+      </div>
+      <div class="grid grid--top pin-learn" style="margin-top: var(--s-8)">
+        <div class="span-7">
+          <div class="gterm" data-scrub="type" role="img" aria-label="A terminal: whoami prints vishnuvarier, and progress.txt shows Pre Security done and Cyber Security 101 in progress">
+            <div class="gterm__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>vishnuvarier@thm: ~</span></div>
+            <div class="gterm__screen">
+              <div class="tl" data-cmd><span class="pr">~ $</span> <span class="t">whoami</span></div>
+              <div class="tl" data-out>vishnuvarier</div>
+              <div class="tl" data-cmd><span class="pr">~ $</span> <span class="t">cat progress.txt</span></div>
+              <div class="tl" data-out>done    Pre Security</div>
+              <div class="tl" data-out>doing   Cyber Security 101</div>
+              <div class="tl" data-out>next    finish Cyber Security 101</div>
+              <div class="tl" data-cmd><span class="pr">~ $</span> <span class="t">ls -a writeups/</span></div>
+              <div class="tl tl--dim" data-out>.  ..  coming-soon.md</div>
+            </div>
+          </div>
+        </div>
+        <div class="span-5 stack-6">
+          <h3>What I've learned so far</h3>
+          <ul class="rows" data-scrub="rows">
+            <li><span class="rows__name">Intro to Cyber Security</span><span class="rows__value">Done</span></li>
+            <li><span class="rows__name">Network Fundamentals</span><span class="rows__value">Done</span></li>
+            <li><span class="rows__name">How the Web Works</span><span class="rows__value">Done</span></li>
+            <li><span class="rows__name">Linux Fundamentals</span><span class="rows__value">Done</span></li>
+            <li><span class="rows__name">Windows Fundamentals</span><span class="rows__value">Done</span></li>
+            <li><span class="rows__name">Cyber Security 101</span><span class="rows__value">In progress</span></li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="#" data-soon="Writeups coming soon">Read my writeups</a>
+            <a class="link" href="https://tryhackme.com/p/vishnuvarier">My TryHackMe profile</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Vishnu</p>
-  </footer>
+  <!-- PAPER: split-text-left; the scan runs down a sale agreement and flags the forged parts as you scroll -->
+  <section class="section" id="paper" data-pin="1000" data-pin-el=".forge-frame" aria-labelledby="paper-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-6">
+          <h2 id="paper-h">Research paper on forged legal documents</h2>
+          <p class="t-lead">A deep learning model that finds the forged parts of a scanned legal document, like overwritten text, inserted lines or an imitated signature, and boxes them without needing the original to compare against.</p>
+          <dl class="hero-facts">
+            <div><dt>ROC-AUC</dt><dd>97.40%</dd></div>
+            <div><dt>Equal error rate</dt><dd>7.44%</dd></div>
+            <div><dt>Samples</dt><dd>1,872</dd></div>
+          </dl>
+          <p>It uses a hybrid Siamese-ResNet50 with four feature branches, trained on handwriting samples I built and curated, and tested against SF-CNN, Xception, TinyViT and ShuffleNet V2 over 36 ablation runs.</p>
+          <p>Published by IEEE on May 26, 2026, co-authored with <a href="https://www.linkedin.com/in/tilaksgowda0209/">Tilak Gowda</a>.</p>
+          <p><a class="link" href="https://ieeexplore.ieee.org/document/11526110">Read the paper on IEEE Xplore</a></p>
+        </div>
+        <div class="frame frame--fill span-6 start-7 forge-frame" data-pin-fit=".forge">
+          <div class="forge" data-scrub="forgery" data-pace="1.15 -0.1" role="img" aria-label="A scanned sale agreement being checked: an altered date, an overwritten amount, an inserted sentence and an imitated signature are each boxed and labelled">
+            <div class="forge__bar"><span class="forge__dot" aria-hidden="true"></span><span data-forge-status>Ready to scan</span><span class="forge__n" data-forge-count>0 of 4 flagged</span></div>
+            <div class="forge__page">
+              <i class="forge__scan" aria-hidden="true"></i>
+              <p class="forge__h">Agreement of sale</p>
+              <p>This agreement is made on the <span class="fg" data-label="Ink variation" data-n="1">12th</span> day of March, between the Seller and the Buyer, for a total sum of Rs. <span class="fg fg--ink" data-label="Overwritten text" data-n="2">4,50,000</span> only.</p>
+              <p class="fg fg--block" data-label="Inserted content" data-n="3">The Buyer shall also bear all registration charges.</p>
+              <p>Both parties agree to the terms set out above.</p>
+              <div class="forge__sign"><span>Signed by the Seller</span><span class="fg fg--sig" data-label="Signature imitation" data-n="4"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 28c10-18 16-22 18-14s-6 16 2 12 10-20 16-18-2 18 6 14 8-12 14-10 2 10 10 6 12-8 20-6 10 4 20 2"/></svg></span></div>
+            </div>
+            <ol class="forge__legend" aria-hidden="true">
+              <li data-for="1">Ink variation</li><li data-for="2">Overwritten text</li><li data-for="3">Inserted content</li><li data-for="4">Signature imitation</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS: The Setlist (split-text-left; its features are built row by row as you scroll) -->
+  <section class="section" id="projects" data-pin="800" data-pin-el=".setlist-frame" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-6">
+          <h2 id="projects-h">The Setlist, a web app for bands</h2>
+          <p class="t-lead">A band keeps its songs, setlists and members in one place. Each player gets their own notation tab per song, and chords transpose with the capo following along, in Western or Carnatic notation.</p>
+          <dl class="hero-facts">
+            <div><dt>Client</dt><dd>Angular</dd></div>
+            <div><dt>Server</dt><dd>Express, TypeScript, MongoDB</dd></div>
+            <div><dt>Hosted</dt><dd>Render, invite only</dd></div>
+          </dl>
+          <p>Accounts come by invite from a band admin, so the site is closed to the public and the code is in a private repository. I am happy to walk through it.</p>
+        </div>
+        <div class="frame frame--fill span-6 start-7 setlist-frame">
+          <div class="stage stage--fade-br">
+            <div class="at-rise to-edge setlist-win" style="--w:min(560px, 100% - 48px);--ay:56px">
+              <div class="ui ui-panel ui-win ui-win--bare" style="width:100%" data-scrub="setlist" role="img" aria-label="Some of The Setlist's features and whether each one is built">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb">The Setlist <i>/</i> <b>Features</b></span>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-win__body">
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>Area</span><span>Feature</span><span>Status</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">So</span><span class="ui-win__who">Songs</span><span class="ui-win__sub">A notation tab for every player</span><span class="ui-win__st is-done" data-st>Built</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">Th</span><span class="ui-win__who">Theory</span><span class="ui-win__sub">Transpose with the capo linked</span><span class="ui-win__st is-done" data-st>Built</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">Th</span><span class="ui-win__who">Theory</span><span class="ui-win__sub">Western and Carnatic scales</span><span class="ui-win__st is-done" data-st>Built</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">Se</span><span class="ui-win__who">Setlists</span><span class="ui-win__sub">Previous and next song bar</span><span class="ui-win__st is-done" data-st>Built</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">Ba</span><span class="ui-win__who">Bands</span><span class="ui-win__sub">Invites and admin roles</span><span class="ui-win__st is-done" data-st>Built</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">Ad</span><span class="ui-win__who">Admin</span><span class="ui-win__sub">Backup and restore</span><span class="ui-win__st is-done" data-st>Built</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">Li</span><span class="ui-win__who">Live</span><span class="ui-win__sub">Socket.io live updates</span><span class="ui-win__st is-you" data-st>Stub</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMALLER PROJECTS: chapter; a replica of the Chord Finder app changes scale as you scroll -->
+  <section class="section" id="more-projects" data-pin="800" data-pin-el=".cf-frame" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="more-h">Two smaller projects: Chord Finder and WordFinder</h2>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <p>Before The Setlist, I built a Chord Finder that lists seven chord types for any scale and mode in under 10 ms, and WordFinder, a pattern search over 370,000 words that keeps the five most searched in SQL.</p>
+          <p style="display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-6)"><a class="link" href="https://github.com/VishnuVarier/ChordGenerator">Chord Finder on GitHub</a><a class="link" href="https://github.com/VishnuVarier/word_finder">WordFinder on GitHub</a></p>
+        </div>
+      </div>
+      <div class="frame frame--hero cf-frame" style="margin-top: var(--s-7)">
+        <div class="cf" data-scrub="chords" role="img" aria-label="The Chord Finder app switching from C Major to G Major to A Minor, its table of chords refilling for each scale">
+          <div class="cf__title">Chord Finder</div>
+          <div class="cf__pick">Scale: <span class="cf__sel" data-cf-key>C</span><span class="cf__sel" data-cf-mode>Major</span></div>
+          <div class="cf__for" data-cf-for>Chords for C Major</div>
+          <table class="cf__table">
+            <tbody>
+                <tr data-cf-row="note"><th scope="row">Notes of the Scale:</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-cf-row="triad"><th scope="row">maj/min/dim Chords:</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-cf-row="sev"><th scope="row">maj7/min7 Chords:</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-cf-row="sus2"><th scope="row">sus2 Chords:</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr data-cf-row="sus4"><th scope="row">sus4 Chords:</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the one dealt moment: the statement turns the page from the work to music -->
+  <section class="section" id="music-intro" data-pin="600" data-pin-el=".mo-la__type" aria-labelledby="music-intro-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="music-intro-h" data-scrub="letters">Also, a guitarist</h2>
+      <p class="mo-la__sub">In AalapTheBand, in the Amrita Music Club, and in the reels I produce myself.</p>
+    </div>
+  </section>
+
+  <!-- MUSIC: chapter: the band, the club, and the reel checklist that ticks off as you scroll -->
+  <section class="section" id="music" data-pin="800" data-pin-el=".checks-frame" aria-labelledby="music-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="music-h">Guitarist in AalapTheBand</h2>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <p>I play guitar in AalapTheBand, a fusion band with Indian roots and a Western influence. As president of the Amrita Music Club, we steal the show at every Sathgamaya, our college fest.</p>
+          <p>I produce my music in Logic Pro and edit my reels in DaVinci Resolve.</p>
+          <p style="display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-6)"><a class="link" href="https://www.instagram.com/aalap.theband">Follow AalapTheBand</a><a class="link" href="https://www.instagram.com/vishnu_varier">Watch my reels</a></p>
+        </div>
+      </div>
+      <div class="frame frame--hero checks-frame" style="margin-top: var(--s-7)">
+        <div class="stage stage--fade-br">
+            <div class="at-rise to-edge" style="--w:480px;--ay:64px">
+              <div class="ui ui-panel ui-checks" style="width:480px" data-scrub="checks" role="img" aria-label="The steps of editing a guitar reel, three of six done">
+                <div class="ui-checks__head">
+                  <div class="ui-title">Reel · guitar cover</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-checks-count>3 of 6</div>
+                </div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Record the take</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Mix the audio in Logic Pro</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Sync it to the video</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Cut to the beat in DaVinci Resolve</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Grade the colour</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Post it on Instagram</span></li>
+                </ul>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT: casual: sticky notes on a wall and a taped polaroid; the notes stick on one by one as you scroll -->
+  <section class="section" id="about" data-pin="800" data-pin-el=".about-wall, .notes" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid grid--top about-wall">
+        <div class="span-6 stack-6">
+          <h2 id="about-h">Off the clock</h2>
+          <ul class="notes" data-scrub="rows">
+            <li class="note note--yellow"><span class="note__k">Based in</span><span class="note__v">Bangalore</span></li>
+            <li class="note note--pink"><span class="note__k">Most-used command</span><span class="note__v"><code>ls -a</code></span></li>
+            <li class="note note--blue note--wide"><span class="note__k">Signal chain</span><span class="note__v">Guitar → multi&#8209;FX → Marshall</span></li>
+            <li class="note note--green"><span class="note__k">Guitar since</span><span class="note__v">2015</span></li>
+            <li class="note note--orange"><span class="note__k">Studio</span><span class="note__v">Logic Pro &amp; DaVinci Resolve</span></li>
+          </ul>
+        </div>
+        <figure class="polaroid span-5 start-8">
+          <span class="polaroid__tape" aria-hidden="true"></span>
+          <img src="static/images/potrait.jpeg" alt="Vishnu Varier, smiling, in a navy shirt against a cream wall" width="960" height="1280" loading="lazy">
+          <figcaption>probably humming a song</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT: profile links only, no email -->
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Find me on GitHub, LinkedIn, TryHackMe and Instagram</h2><p class="t-lead">Code on GitHub, rooms on TryHackMe, guitar on Instagram.</p></div>
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/vishnu-varier/">Connect on LinkedIn<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Vishnu</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">Vishnu Varier</a>
+          <p class="footer__lede">Security learner, developer, guitarist.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Learning</h3><ul><li><a href="#learning">TryHackMe</a></li><li><a href="#" data-soon="Writeups coming soon">Writeups</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#paper">Paper</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Music</h3><ul><li><a href="#music">Band and club</a></li><li><a href="#about">About me</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul>
+          <li><a href="https://github.com/VishnuVarier">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/vishnu-varier/">LinkedIn</a></li>
+          <li><a href="https://tryhackme.com/p/vishnuvarier">TryHackMe</a></li>
+          <li><a href="https://www.instagram.com/vishnu_varier">Instagram</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Vishnu Varier</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="static/js/scrub.js" defer></script>
+<script>
+// theme switch: a click flips and remembers the theme; with nothing saved, the page follows the device
+(function () {
+  var html = document.documentElement, btn = document.querySelector('[data-theme-toggle]');
+  var mq = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+  function apply(t) {
+    html.dataset.theme = t;
+    html.dataset.tone = t;
+    btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  apply(html.dataset.theme || 'light');
+  btn.addEventListener('click', function () {
+    var t = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  mq.addEventListener('change', function (e) { if (!saved()) apply(e.matches ? 'dark' : 'light'); });
+})();
+// toast: a link with data-soon shows its message instead of following "#"; a second click restarts it
+(function () {
+  var toast = document.createElement('div'), timer;
+  toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-soon]');
+    if (!a) return;
+    e.preventDefault();
+    toast.textContent = a.dataset.soon;
+    toast.classList.add('is-on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('is-on'); }, 2500);
+  });
+})();
+</script>
 </body>
 </html>
