@@ -1,0 +1,198 @@
+/* ===========================
+   Custom fonts
+   Put your font files in assets/fonts/ and update the file names below.
+   .woff2 is the best format for the web.
+   =========================== */
+@font-face {
+  font-family: "MainFont";
+  src: url("assets/fonts/MainFont-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MainFont";
+  src: url("assets/fonts/MainFont-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeadingFont";
+  src: url("assets/fonts/HeadingFont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===========================
+   Variables
+   =========================== */
+:root {
+  --font-body: "MainFont", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "HeadingFont", Georgia, serif;
+
+  --bg: #fafaf9;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #2563eb;
+  --card: #ffffff;
+  --border: #e7e5e4;
+
+  --max-width: 960px;
+}
+
+/* ===========================
+   Base
+   =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===========================
+   Header / Nav
+   =========================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.nav {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+}
+
+/* ===========================
+   Sections
+   =========================== */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.hero {
+  padding: 6rem 0 4rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--muted);
+  margin-top: 0.75rem;
+}
+
+.section {
+  padding: 3rem 0;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.project-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.project-card p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+.site-footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ===========================
+   Mobile
+   =========================== */
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 1rem;
+  }
+  .hero {
+    padding: 4rem 0 2rem;
+  }
+}
