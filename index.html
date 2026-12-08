@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vishnu Varier: security learner, developer and guitarist</title>
-<meta name="description" content="Personal site of Vishnu Varier: TryHackMe learning paths; a paper on forgery detection on IEEE Xplore; The Setlist, a web app for bands; guitar in AalapTheBand and the Amrita Music Club.">
+<meta name="description" content="Personal site of Vishnu Varier: TryHackMe learning paths; a paper on forgery detection on IEEE Xplore; The Setlist, a web app for my band; guitar in AalapTheBand and the Amrita Music Club.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vishnu Varier: security learner, developer and guitarist">
 <meta property="og:description" content="TryHackMe paths, a paper on IEEE Xplore, The Setlist and guitar.">
@@ -55,7 +55,6 @@ html[data-theme="dark"] {
 }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
 <link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/moments/letters-assemble/moment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -75,8 +74,6 @@ html[data-theme="dark"] {
     .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
     .app > .app__pane--list { max-height: 252px; }
     .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
     .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
   }
   @media (max-width: 639px) {
@@ -97,16 +94,25 @@ html[data-theme="dark"] {
   /* dark theme: the frames behind the mock screens take a dark sage, 3:1 lighter than the screens on them */
   html[data-theme="dark"] .frame:not(.frame--photo) { background: #5a6853; border-color: transparent; }
   /* a window without its sidebar: the list takes the whole body */
-  .ui-win--bare .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-  .setlist-win { width: min(560px, 100% - 48px); }
-  .setlist-win .ui-win__cols, .setlist-win .ui-win__row { grid-template-columns: 24px 72px minmax(0, 1fr) 76px 0; }
+  /* PROJECTS: The Setlist tour, a dark browser window whose screenshots change as you scroll */
+  .tour { margin: 0; width: min(600px, 100%, (100svh - 250px) * 1.27); border-radius: 12px; overflow: hidden; background: #1b1e24; color: #c9ccd3; box-shadow: 0 24px 60px rgb(0 0 0 / .3); }
+  .tour__bar { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 14px; background: #121418; font: 500 12px/1 var(--font-mono); }
+  .tour__dots { display: flex; gap: 6px; } .tour__dots i { width: 9px; height: 9px; border-radius: 50%; background: #3a3e46; }
+  .tour__title { flex: 1; }
+  .tour__n { color: #ff7a59; }
+  .tour__screen { position: relative; aspect-ratio: 760 / 600; background: #1a1c1f; }
+  .tour__screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 320ms ease; }
+  .tour__screen img.is-on { opacity: 1; }
+  .tour__cap { min-height: calc(2.9em + 26px); padding: 12px 16px 14px; font-size: 14px; line-height: 1.45; color: #e6e8ec; border-top: 1px solid rgb(255 255 255 / .06); }
+  .tour__list { display: none; margin: 0; padding: 0 16px 16px 34px; font-size: 13px; line-height: 1.5; color: #aeb3bc; }
+  @media (prefers-reduced-motion: reduce) { .tour__screen img { transition: none; } .tour__cap { display: none; } .tour__list { display: block; padding-top: 12px; } }
   .rows code { font-family: var(--font-mono); font-size: 0.95em; padding: 1px 6px; border-radius: 6px; background: var(--surface); }
   .btn-row:has(> .link) { align-items: center; gap: var(--s-6); }
 
   /* ===== scroll-driven visuals (static/js/scrub.js) ===== */
   .is-off { visibility: hidden; }
-  .scrub-ready [data-scrub="setlist"] .ui-win__row, .scrub-ready [data-scrub="rows"] > li { transition: opacity 240ms ease, translate 240ms ease; }
-  .scrub-ready [data-scrub="setlist"] .ui-win__row.is-off, .scrub-ready [data-scrub="rows"] > li.is-off { visibility: visible; opacity: 0; translate: 0 8px; }
+  .scrub-ready [data-scrub="rows"] > li { transition: opacity 240ms ease, translate 240ms ease; }
+  .scrub-ready [data-scrub="rows"] > li.is-off { visibility: visible; opacity: 0; translate: 0 8px; }
 
   /* the hero is pinned for one more screen while its three scenes run */
   /* the hero scrolls normally until its window reaches the middle of the screen; the window then holds
@@ -302,6 +308,9 @@ html[data-theme="dark"] {
     .grid.fill > .frame--fill:not(.frame--photo), .frame--hero:has(> .stage) { flex: 0 0 auto; height: 420px; min-height: 0; aspect-ratio: auto; }
     .grid.fill > .frame--photo { flex: 0 0 auto; height: auto; aspect-ratio: 4 / 5; min-height: 0; }
     main > :is(section, .section) > .wrap > .fill { flex: 0 0 auto; min-height: 0; }
+    /* the tour sets its own height on a phone */
+    .grid.fill > .frame--fill.setlist-frame { height: auto; padding: 16px; }
+    .tour__cap { min-height: calc(4.35em + 26px); }
     .ui-doc__note { display: none; }
     .section-head--split { flex-direction: column; align-items: flex-start; gap: var(--s-5); }
   }
@@ -343,7 +352,7 @@ html[data-theme="dark"] {
       <div class="hero__c">
         <a class="pill" href="#paper"><span>1 paper on IEEE Xplore</span><span class="muted">Read the summary</span></a>
         <h1 id="hero-h">Vishnu Varier, security learner and developer</h1>
-        <p class="hero__lead">I work through TryHackMe paths and have a paper on spotting forged documents. I built The Setlist, a web app for bands, and play guitar in AalapTheBand.</p>
+        <p class="hero__lead">I work through TryHackMe paths and have a paper on spotting forged documents. I built The Setlist, a web app for my band, AalapTheBand, where I play guitar.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#learning">See what I'm learning</a><a class="btn btn--secondary" href="#contact">Find me online</a></div>
       </div>
       <div class="hero__track">
@@ -465,46 +474,47 @@ html[data-theme="dark"] {
     </div>
   </section>
 
-  <!-- PROJECTS: The Setlist (split-text-left; its features are built row by row as you scroll) -->
-  <section class="section" id="projects" data-pin="800" data-pin-el=".setlist-frame" aria-labelledby="projects-h">
+  <!-- PROJECTS: The Setlist (split-text-left; a tour of real screenshots plays as you scroll; images in static/images/setlist/) -->
+  <section class="section" id="projects" data-pin="1400" data-pin-el=".setlist-frame" aria-labelledby="projects-h">
     <div class="wrap">
       <div class="grid grid--top fill">
         <div class="span-5 stack-6">
           <h2 id="projects-h">The Setlist, a web app for bands</h2>
-          <p class="t-lead">A band keeps its songs, setlists and members in one place. Each player gets their own notation tab per song, and chords transpose with the capo following along, in Western or Carnatic notation.</p>
+          <p class="t-lead">Built for my band, AalapTheBand: we keep our songs, setlists and members in one place. Each player gets their own tab per song (chords, notes or lyrics), and a song can sit in a different key in each setlist without changing the song itself. The capo follows the transpose, in Western or Carnatic note names.</p>
           <dl class="hero-facts">
             <div><dt>Client</dt><dd>Angular</dd></div>
-            <div><dt>Server</dt><dd>Express, TypeScript, MongoDB</dd></div>
+            <div><dt>Server</dt><dd>Node.js, Express 5, TypeScript</dd></div>
+            <div><dt>Data</dt><dd>MongoDB Atlas</dd></div>
+            <div><dt>Live</dt><dd>Socket.IO</dd></div>
             <div><dt>Hosted</dt><dd>Render, invite only</dd></div>
           </dl>
-          <p>Accounts come by invite from a band admin, so the site is closed to the public and the code is in a private repository. I am happy to walk through it.</p>
+          <p>Every write is checked on the server against one role matrix, sign-in tokens rotate and work only once, passwords are hashed with bcrypt, and sign-ins, invites and password changes are rate limited.</p>
+          <p>As the site's administrator I create the accounts, and there's no public sign-up. Each band's own admins then invite members into it. The live site is closed to the public, but the code is open on GitHub.</p>
+          <p><a class="link" href="https://github.com/VishnuVarier/The-Setlist">The Setlist on GitHub</a></p>
         </div>
-        <div class="frame frame--fill span-6 start-7 setlist-frame">
-          <div class="stage stage--fade-br">
-            <div class="at-rise to-edge setlist-win" style="--w:min(560px, 100% - 48px);--ay:56px">
-              <div class="ui ui-panel ui-win ui-win--bare" style="width:100%" data-scrub="setlist" role="img" aria-label="Some of The Setlist's features and whether each one is built">
-                <div class="ui-win__bar">
-                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-win__crumb">The Setlist <i>/</i> <b>Features</b></span>
-                  <span class="ui-spacer"></span>
-                </div>
-                <div class="ui-win__body">
-                  <div class="ui-win__main">
-                    <div class="ui-win__cols" aria-hidden="true"><span>Area</span><span>Feature</span><span>Status</span></div>
-                    <ul class="ui-win__rows">
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">So</span><span class="ui-win__who">Songs</span><span class="ui-win__sub">A notation tab for every player</span><span class="ui-win__st is-done" data-st>Built</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">Th</span><span class="ui-win__who">Theory</span><span class="ui-win__sub">Transpose with the capo linked</span><span class="ui-win__st is-done" data-st>Built</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">Th</span><span class="ui-win__who">Theory</span><span class="ui-win__sub">Western and Carnatic scales</span><span class="ui-win__st is-done" data-st>Built</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">Se</span><span class="ui-win__who">Setlists</span><span class="ui-win__sub">Previous and next song bar</span><span class="ui-win__st is-done" data-st>Built</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">Ba</span><span class="ui-win__who">Bands</span><span class="ui-win__sub">Invites and admin roles</span><span class="ui-win__st is-done" data-st>Built</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">Ad</span><span class="ui-win__who">Admin</span><span class="ui-win__sub">Backup and restore</span><span class="ui-win__st is-done" data-st>Built</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">Li</span><span class="ui-win__who">Live</span><span class="ui-win__sub">Socket.io live updates</span><span class="ui-win__st is-you" data-st>Stub</span></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+        <div class="frame frame--fill span-6 start-7 setlist-frame" data-pin-fit=".tour">
+          <figure class="tour" data-scrub="tour" aria-label="Screenshots of The Setlist">
+            <div class="tour__bar"><span class="tour__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tour__title">The Setlist</span><span class="tour__n" data-tour-n>1 / 7</span></div>
+            <div class="tour__screen">
+              <img src="static/images/setlist/1-sign-in.webp" alt="The Setlist's sign-in page, with an email and password form" data-cap="Accounts are created by the site's administrator." width="760" height="600" loading="lazy" decoding="async" class="is-on">
+              <img src="static/images/setlist/2-bands.webp" alt="The Bands page showing AalapTheBand's photo and its five members" data-cap="Each band has its own photo and members." width="760" height="600" loading="lazy" decoding="async">
+              <img src="static/images/setlist/3-members.webp" alt="The Members tab: Vishnu and Krishna as admins, Hari, Shobha and Samiksha as members, each with a role menu and a Remove button" data-cap="Band admins invite members and set their roles; the server checks every change." width="760" height="600" loading="lazy" decoding="async">
+              <img src="static/images/setlist/4-default-instruments.webp" alt="The default instruments list, with rhythm guitar, flute, cajon and vocals for the members" data-cap="Each member gets a default instrument for new songs." width="760" height="600" loading="lazy" decoding="async">
+              <img src="static/images/setlist/5-setlist.webp" alt="The Diwali Event setlist at HAT, Bangalore on 21 November 2026, with 20 songs and five performers" data-cap="A gig's setlist: date, performers and total duration." width="760" height="600" loading="lazy" decoding="async">
+              <img src="static/images/setlist/6-song-view.webp" alt="The song Sapta Sagara on the rhythm guitar tab, with tone Chorus Clean, capo 5 and the chords for each section" data-cap="Each player's tab, with a capo that follows the key set for this setlist." width="760" height="600" loading="lazy" decoding="async">
+              <img src="static/images/setlist/7-previous-next.webp" alt="The bottom of a song page with the Previous and Next bar, on song 8 of 20" data-cap="Step through the gig with Previous and Next." width="760" height="600" loading="lazy" decoding="async">
             </div>
-          </div>
+            <figcaption class="tour__cap" data-tour-cap>Accounts are created by the site's administrator.</figcaption>
+            <ol class="tour__list">
+              <li>Accounts are created by the site's administrator.</li>
+              <li>Each band has its own photo and members.</li>
+              <li>Band admins invite members and set their roles; the server checks every change.</li>
+              <li>Each member gets a default instrument for new songs.</li>
+              <li>A gig's setlist: date, performers and total duration.</li>
+              <li>Each player's tab, with a capo that follows the key set for this setlist.</li>
+              <li>Step through the gig with Previous and Next.</li>
+            </ol>
+          </figure>
         </div>
       </div>
     </div>
@@ -597,7 +607,7 @@ html[data-theme="dark"] {
             <li class="note note--yellow"><span class="note__k">Based in</span><span class="note__v">Bangalore</span></li>
             <li class="note note--pink"><span class="note__k">Most-used command</span><span class="note__v"><code>ls -a</code></span></li>
             <li class="note note--blue note--wide"><span class="note__k">Signal chain</span><span class="note__v">Guitar → multi&#8209;FX → Marshall</span></li>
-            <li class="note note--green"><span class="note__k">Guitar since</span><span class="note__v">2015</span></li>
+            <li class="note note--green"><span class="note__k">Playing guitar since</span><span class="note__v">2015</span></li>
             <li class="note note--orange"><span class="note__k">Studio</span><span class="note__v">Logic Pro &amp; DaVinci Resolve</span></li>
           </ul>
         </div>
@@ -628,7 +638,7 @@ html[data-theme="dark"] {
           <p class="footer__lede">Security learner, developer, guitarist.</p>
         </div>
         <div class="span-2 footer__col"><h3>Learning</h3><ul><li><a href="#learning">TryHackMe</a></li><li><a href="#" data-soon="Writeups coming soon">Writeups</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#paper">Paper</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="https://github.com/VishnuVarier/The-Setlist">The Setlist</a></li><li><a href="#projects">Projects</a></li><li><a href="#paper">Paper</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Music</h3><ul><li><a href="#music">Band and club</a></li><li><a href="#about">About me</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Elsewhere</h3><ul>
           <li><a href="https://github.com/VishnuVarier">GitHub</a></li>

@@ -142,19 +142,18 @@
     return draw;
   }
 
-  /* ---------- The Setlist: rows arrive, each is built ---------- */
-  function setlist(root) {
-    var rows = [].slice.call(root.querySelectorAll('[data-row]'));
-    var finals = rows.map(function (r) { var s = r.querySelector('[data-st]'); return { s: s, text: s.textContent, cls: s.className }; });
-    var T = 3;
+  /* ---------- The Setlist: a tour of screenshots, one every couple of wheel clicks ---------- */
+  function tour(root) {
+    var shots = [].slice.call(root.querySelectorAll('.tour__screen img'));
+    var n = root.querySelector('[data-tour-n]'), cap = root.querySelector('[data-tour-cap]'), last = -1;
     return function (p) {
-      var step = clamp(Math.floor(p * (T + 1)), 0, T), shown = Math.round(step / T * rows.length);
-      rows.forEach(function (r, i) {
-        var seen = i < shown, built = seen && (step === T || i < shown - 1), f = finals[i];
-        r.classList.toggle('is-off', !seen);
-        if (built) { f.s.textContent = f.text; f.s.className = f.cls; }
-        else { f.s.textContent = 'Building'; f.s.className = 'ui-win__st is-work'; }
-      });
+      // "reduce motion" rests on the song view, with every caption listed under it
+      var k = reduce ? shots.length - 2 : Math.min(shots.length - 1, Math.floor(p * shots.length * 0.9999));
+      if (k === last) return;
+      last = k;
+      shots.forEach(function (img, i) { img.classList.toggle('is-on', i === k); if (Math.abs(i - k) <= 1) img.loading = 'eager'; });
+      n.textContent = (k + 1) + ' / ' + shots.length;
+      cap.textContent = shots[k].getAttribute('data-cap');
     };
   }
 
@@ -278,7 +277,7 @@
      animations play. The whole section's content holds in the middle of the screen when it fits; if
      not, the first data-pin-el (a list of selectors) that fits holds instead, and the text around it
      scrolls by. A frame marked data-pin-fit=".inner" may shrink to the screen's height, as long as
-     .inner still fits inside it. If nothing fits (a very short screen) the animations play as the
+     .inner still fits inside it (add data-pin-fit-top when .inner hangs from the frame's top). If nothing fits (a very short screen) the animations play as the
      section passes. ---------- */
   var PINS = [].slice.call(document.querySelectorAll('[data-pin]')).map(function (sec) {
     return { sec: sec, len: +sec.getAttribute('data-pin') || 800, el: null,
@@ -301,7 +300,10 @@
     for (var i = 0; i < list.length && !el; i++) {
       var c = list[i]; if (!c || !c.offsetHeight) continue;
       var fit = c.getAttribute('data-pin-fit'), inner = fit && c.querySelector(fit);
-      var need = inner ? inner.offsetHeight + 48 : c.offsetHeight;
+      // data-pin-fit-top: the inner part hangs from the frame's top (it isn't centred), so what has to
+      // fit is the distance from the frame's top to the inner part's bottom
+      var need = !inner ? c.offsetHeight : c.hasAttribute('data-pin-fit-top')
+        ? inner.getBoundingClientRect().bottom - c.getBoundingClientRect().top + 32 : inner.offsetHeight + 48;
       if (need <= room) el = c;
     }
     if (!el) return;
@@ -333,7 +335,7 @@
   }
 
   /* ---------- wiring ---------- */
-  var KINDS = { setlist: setlist, chords: chordFinder, forgery: forgery, type: typer, rows: rowsIn, checks: checks, letters: letters };
+  var KINDS = { tour: tour, chords: chordFinder, forgery: forgery, type: typer, rows: rowsIn, checks: checks, letters: letters };
   var heroDraw = null, items = [];
   document.querySelectorAll('[data-scrub]').forEach(function (el) {
     var kind = el.getAttribute('data-scrub');
